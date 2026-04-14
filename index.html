@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#01696f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#4f98a3" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Formulario interactivo de evaluación de exposiciones grupales — Semiótica Visual Sección 37114">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="EvalUTP">
+<link rel="apple-touch-icon" href="./icon.svg">
+<link rel="manifest" href="./manifest.json">
+<title>Evaluación de Exposición Grupal — Semiótica Visual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ===== DESIGN TOKENS ===== */
+:root, [data-theme="light"] {
+  --color-bg: #f7f6f2;
+  --color-surface: #f9f8f5;
+  --color-surface-2: #fbfbf9;
+  --color-surface-offset: #f0ede8;
+  --color-divider: #dcd9d5;
+  --color-border: #d4d1ca;
+  --color-text: #28251d;
+  --color-text-muted: #7a7974;
+  --color-text-faint: #bab9b4;
+  --color-primary: #01696f;
+  --color-primary-hover: #0c4e54;
+  --color-primary-light: #cedcd8;
+  --color-success: #437a22;
+  --color-success-hover: #2e5c10;
+  --color-success-light: #d4dfcc;
+  --color-warning: #964219;
+  --color-warning-light: #ddcfc6;
+  --color-error: #a12c7b;
+  --color-error-light: #e0ced7;
+  --color-gold: #c47f00;
+  --color-gold-light: #f0e0b0;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Inter', 'Helvetica Neue', sans-serif;
+  --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem;
+  --space-12: 3rem; --space-16: 4rem;
+  --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem;
+  --radius-xl: 1rem; --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px oklch(0.2 0.01 80 / 0.06);
+  --shadow-md: 0 4px 12px oklch(0.2 0.01 80 / 0.09);
+  --shadow-lg: 0 12px 32px oklch(0.2 0.01 80 / 0.14);
+  --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-theme="dark"] {
+  --color-bg: #171614;
+  --color-surface: #1c1b19;
+  --color-surface-2: #201f1d;
+  --color-surface-offset: #262523;
+  --color-divider: #2a2928;
+  --color-border: #393836;
+  --color-text: #cdccca;
+  --color-text-muted: #797876;
+  --color-text-faint: #5a5957;
+  --color-primary: #4f98a3;
+  --color-primary-hover: #227f8b;
+  --color-primary-light: #2d3f40;
+  --color-success: #6daa45;
+  --color-success-hover: #4d8f25;
+  --color-success-light: #2e3a2a;
+  --color-warning: #bb653b;
+  --color-warning-light: #3d2e26;
+  --color-error: #d163a7;
+  --color-error-light: #3c2535;
+  --color-gold: #e8af34;
+  --color-gold-light: #3a3020;
+  --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.25);
+  --shadow-md: 0 4px 12px oklch(0 0 0 / 0.35);
+  --shadow-lg: 0 12px 32px oklch(0 0 0 / 0.5);
+}
+
+/* ===== BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; font-size: 16px; }
+body { min-height: 100dvh; font-family: var(--font-body); font-size: var(--text-base); color: var(--color-text); background-color: var(--color-bg); line-height: 1.6; transition: background var(--transition), color var(--transition); }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: none; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; border-radius: var(--radius-sm); }
+
+/* ===== LAYOUT ===== */
+.page-wrapper { max-width: 900px; margin-inline: auto; padding: var(--space-8) var(--space-4); }
+@media (min-width: 768px) { .page-wrapper { padding: var(--space-10) var(--space-8); } }
+
+/* ===== HEADER ===== */
+.site-header { display: flex; align-items: center; justify-content: space-between; padding: var(--space-4) var(--space-6); background: var(--color-surface); border-bottom: 1px solid var(--color-divider); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px); }
+.site-logo { display: flex; align-items: center; gap: var(--space-3); text-decoration: none; color: var(--color-text); }
+.logo-svg { color: var(--color-primary); }
+.logo-text { font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.1; }
+.logo-sub { font-size: var(--text-xs); color: var(--color-text-muted); font-family: var(--font-body); font-weight: 400; }
+.header-actions { display: flex; align-items: center; gap: var(--space-3); }
+.theme-toggle { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: var(--radius-md); color: var(--color-text-muted); transition: background var(--transition), color var(--transition); }
+.theme-toggle:hover { background: var(--color-surface-offset); color: var(--color-text); }
+.score-badge { background: var(--color-primary-light); color: var(--color-primary); padding: var(--space-1) var(--space-3); border-radius: var(--radius-full); font-size: var(--text-xs); font-weight: 600; transition: all var(--transition); }
+
+/* ===== FORM SECTIONS ===== */
+.form-section { background: var(--color-surface); border: 1px solid var(--color-divider); border-radius: var(--radius-xl); padding: var(--space-6); margin-bottom: var(--space-6); box-shadow: var(--shadow-sm); }
+.form-section + .form-section { }
+.section-title { font-family: var(--font-display); font-size: var(--text-lg); color: var(--color-text); margin-bottom: var(--space-4); display: flex; align-items: center; gap: var(--space-2); }
+.section-number { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: var(--color-primary); color: white; border-radius: var(--radius-full); font-size: var(--text-xs); font-family: var(--font-body); font-weight: 600; flex-shrink: 0; }
+
+/* ===== META INFO ===== */
+.meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+@media (max-width: 600px) { .meta-grid { grid-template-columns: 1fr; } }
+.field-group { display: flex; flex-direction: column; gap: var(--space-1); }
+.field-label { font-size: var(--text-xs); font-weight: 600; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.field-value { font-size: var(--text-sm); font-weight: 500; color: var(--color-text); padding: var(--space-2) var(--space-3); background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.field-input { font-size: var(--text-sm); color: var(--color-text); padding: var(--space-2) var(--space-3); background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-md); width: 100%; transition: border-color var(--transition), box-shadow var(--transition); }
+.field-input:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px oklch(from var(--color-primary) l c h / 0.15); outline: none; }
+
+/* ===== STUDENT SELECTOR ===== */
+.students-label { font-size: var(--text-xs); font-weight: 600; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-3); display: block; }
+.students-note { font-size: var(--text-xs); color: var(--color-text-muted); margin-bottom: var(--space-4); }
+.students-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-3); }
+.student-card { position: relative; border: 1.5px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-3) var(--space-4); cursor: pointer; transition: all var(--transition); background: var(--color-surface-2); }
+.student-card:hover { border-color: var(--color-primary); box-shadow: var(--shadow-sm); }
+.student-card.selected { border-color: var(--color-primary); background: color-mix(in oklch, var(--color-primary) 6%, var(--color-surface-2)); }
+.student-card.absent { border-color: var(--color-error); background: color-mix(in oklch, var(--color-error) 5%, var(--color-surface-2)); opacity: 0.75; }
+.student-card.absent .student-name { text-decoration: line-through; color: var(--color-text-muted); }
+.student-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-2); }
+.student-name { font-size: var(--text-sm); font-weight: 600; line-height: 1.3; }
+.student-code { font-size: var(--text-xs); color: var(--color-text-muted); margin-top: var(--space-1); }
+.student-actions { display: flex; gap: var(--space-1); flex-shrink: 0; }
+.btn-icon { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: var(--radius-md); font-size: var(--text-xs); transition: all var(--transition); }
+.btn-select { background: var(--color-primary-light); color: var(--color-primary); }
+.btn-select:hover { background: var(--color-primary); color: white; }
+.btn-absent { background: var(--color-error-light); color: var(--color-error); }
+.btn-absent:hover { background: var(--color-error); color: white; }
+.student-card.selected .btn-select { background: var(--color-primary); color: white; }
+.student-email { font-size: var(--text-xs); color: var(--color-primary); margin-top: var(--space-1); display: none; word-break: break-all; }
+.student-card.selected .student-email { display: block; }
+.absent-badge { font-size: var(--text-xs); color: var(--color-error); font-weight: 600; margin-top: var(--space-1); display: none; }
+.student-card.absent .absent-badge { display: block; }
+
+/* ===== RUBRIC ===== */
+.rubric-instruction { font-size: var(--text-sm); color: var(--color-text-muted); background: var(--color-surface-offset); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-5); border-left: 3px solid var(--color-primary); }
+.criterion-card { border: 1px solid var(--color-divider); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: var(--space-4); box-shadow: var(--shadow-sm); }
+.criterion-header { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4); background: var(--color-surface-offset); cursor: pointer; transition: background var(--transition); }
+.criterion-header:hover { background: color-mix(in oklch, var(--color-primary) 5%, var(--color-surface-offset)); }
+.criterion-num { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: var(--color-primary); color: white; border-radius: var(--radius-md); font-weight: 700; font-size: var(--text-sm); flex-shrink: 0; }
+.criterion-title { font-weight: 600; font-size: var(--text-sm); flex: 1; }
+.criterion-score-display { font-size: var(--text-xs); color: var(--color-text-muted); background: var(--color-surface); padding: var(--space-1) var(--space-2); border-radius: var(--radius-full); min-width: 60px; text-align: center; }
+.criterion-score-display.scored { background: var(--color-primary-light); color: var(--color-primary); font-weight: 600; }
+.criterion-body { padding: var(--space-4); }
+.scale-buttons { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-2); margin-bottom: var(--space-3); }
+@media (max-width: 640px) { .scale-buttons { grid-template-columns: 1fr 1fr; } }
+.scale-btn { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); padding: var(--space-3) var(--space-2); border-radius: var(--radius-lg); border: 1.5px solid var(--color-border); background: var(--color-surface); cursor: pointer; transition: all var(--transition); text-align: center; }
+.scale-btn:hover { border-color: var(--color-primary); box-shadow: var(--shadow-sm); }
+.scale-btn.active { border-color: currentColor; box-shadow: var(--shadow-sm); }
+.scale-btn .scale-label { font-size: var(--text-xs); font-weight: 700; }
+.scale-btn .scale-points { font-size: var(--text-xs); color: var(--color-text-muted); }
+.scale-btn .scale-desc { font-size: 10px; color: var(--color-text-muted); line-height: 1.3; margin-top: var(--space-1); display: none; }
+@media (min-width: 768px) { .scale-btn .scale-desc { display: block; } }
+/* Colors per scale level */
+.scale-btn[data-value="4"].active { background: color-mix(in oklch, var(--color-success) 10%, var(--color-surface)); border-color: var(--color-success); color: var(--color-success); }
+.scale-btn[data-value="3"].active { background: color-mix(in oklch, var(--color-primary) 10%, var(--color-surface)); border-color: var(--color-primary); color: var(--color-primary); }
+.scale-btn[data-value="2"].active { background: color-mix(in oklch, var(--color-gold) 10%, var(--color-surface)); border-color: var(--color-gold); color: var(--color-gold); }
+.scale-btn[data-value="1"].active { background: color-mix(in oklch, var(--color-warning) 10%, var(--color-surface)); border-color: var(--color-warning); color: var(--color-warning); }
+.scale-btn[data-value="0"].active { background: color-mix(in oklch, var(--color-error) 10%, var(--color-surface)); border-color: var(--color-error); color: var(--color-error); }
+.obs-label { font-size: var(--text-xs); font-weight: 600; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-2); }
+.obs-input { width: 100%; min-height: 72px; resize: vertical; padding: var(--space-3); background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--text-sm); line-height: 1.5; transition: border-color var(--transition), box-shadow var(--transition); }
+.obs-input:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px oklch(from var(--color-primary) l c h / 0.15); outline: none; }
+
+/* ===== TRANSCRIPTION ===== */
+.transcribe-area { display: flex; flex-direction: column; gap: var(--space-3); }
+.btn-transcribe { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-5); background: var(--color-surface-offset); border: 1.5px solid var(--color-border); border-radius: var(--radius-lg); font-size: var(--text-sm); font-weight: 600; transition: all var(--transition); color: var(--color-text); }
+.btn-transcribe:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.btn-transcribe.recording { background: color-mix(in oklch, var(--color-error) 10%, var(--color-surface)); border-color: var(--color-error); color: var(--color-error); animation: pulse-recording 1.2s ease-in-out infinite; }
+@keyframes pulse-recording { 0%, 100% { box-shadow: 0 0 0 0 oklch(from var(--color-error) l c h / 0.3); } 50% { box-shadow: 0 0 0 6px oklch(from var(--color-error) l c h / 0); } }
+.transcribed-text { width: 100%; min-height: 80px; resize: vertical; padding: var(--space-3); background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--text-sm); line-height: 1.5; transition: border-color var(--transition); }
+.transcribed-text:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px oklch(from var(--color-primary) l c h / 0.15); outline: none; }
+.transcribe-status { font-size: var(--text-xs); color: var(--color-text-muted); }
+
+/* ===== SCORE SUMMARY ===== */
+.score-summary { background: color-mix(in oklch, var(--color-primary) 6%, var(--color-surface)); border: 1.5px solid var(--color-primary-light); border-radius: var(--radius-xl); padding: var(--space-5); margin-bottom: var(--space-6); }
+.score-summary-title { font-family: var(--font-display); font-size: var(--text-lg); margin-bottom: var(--space-4); }
+.score-breakdown { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-2); margin-bottom: var(--space-4); }
+@media (max-width: 500px) { .score-breakdown { grid-template-columns: 1fr 1fr; } }
+.score-item { text-align: center; padding: var(--space-2); background: var(--color-surface); border-radius: var(--radius-md); border: 1px solid var(--color-divider); }
+.score-item-label { font-size: 10px; color: var(--color-text-muted); }
+.score-item-val { font-size: var(--text-base); font-weight: 700; color: var(--color-primary); }
+.score-total { display: flex; align-items: center; justify-content: space-between; padding: var(--space-3) var(--space-4); background: var(--color-primary); color: white; border-radius: var(--radius-lg); }
+.score-total-label { font-weight: 600; font-size: var(--text-sm); }
+.score-total-val { font-family: var(--font-display); font-size: var(--text-xl); }
+.score-progress { height: 8px; background: var(--color-divider); border-radius: var(--radius-full); margin-top: var(--space-3); overflow: hidden; }
+.score-progress-bar { height: 100%; background: var(--color-primary); border-radius: var(--radius-full); transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* ===== SUBMIT ===== */
+.submit-section { display: flex; flex-direction: column; gap: var(--space-4); }
+.recipients-info { font-size: var(--text-xs); color: var(--color-text-muted); background: var(--color-surface-offset); border-radius: var(--radius-md); padding: var(--space-3); }
+.recipients-info strong { color: var(--color-text); }
+.btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--space-4) var(--space-8); background: var(--color-primary); color: white; border-radius: var(--radius-lg); font-size: var(--text-base); font-weight: 600; transition: all var(--transition); width: 100%; }
+.btn-primary:hover { background: var(--color-primary-hover); box-shadow: var(--shadow-md); }
+.btn-primary:active { transform: scale(0.98); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ===== SUCCESS MESSAGE ===== */
+.success-overlay { display: none; position: fixed; inset: 0; background: oklch(0.15 0.01 80 / 0.6); backdrop-filter: blur(4px); z-index: 200; align-items: center; justify-content: center; }
+.success-overlay.visible { display: flex; }
+.success-card { background: var(--color-surface); border-radius: var(--radius-xl); padding: var(--space-10); max-width: 440px; width: 90%; text-align: center; box-shadow: var(--shadow-lg); }
+.success-icon { width: 64px; height: 64px; background: var(--color-success-light); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-4); color: var(--color-success); font-size: 32px; }
+.success-title { font-family: var(--font-display); font-size: var(--text-xl); margin-bottom: var(--space-2); }
+.success-text { font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: var(--space-6); }
+.btn-secondary { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-6); background: var(--color-surface-offset); border: 1px solid var(--color-border); border-radius: var(--radius-lg); font-weight: 600; font-size: var(--text-sm); transition: all var(--transition); }
+.btn-secondary:hover { background: var(--color-primary-light); color: var(--color-primary); }
+
+/* ===== MISC ===== */
+.divider { border: none; border-top: 1px solid var(--color-divider); margin: var(--space-2) 0; }
+.alert { padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); font-size: var(--text-sm); margin-bottom: var(--space-4); display: none; }
+.alert.show { display: block; }
+.alert-warning { background: var(--color-warning-light); color: var(--color-warning); border: 1px solid oklch(from var(--color-warning) l c h / 0.3); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="site-logo">
+    <svg class="logo-svg" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-label="Logo Semiótica Visual">
+      <rect width="36" height="36" rx="9" fill="currentColor" opacity="0.12"/>
+      <circle cx="18" cy="14" r="5" stroke="currentColor" stroke-width="2"/>
+      <path d="M8 26c0-4 4.5-7 10-7s10 3 10 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M22 10l3-3M14 10l-3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <div class="logo-text">Evaluación de Exposición</div>
+      <div class="logo-sub">Semiótica Visual · Sección 37114</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <div id="offlineBadge" style="display:none; align-items:center; gap:4px; font-size:0.75rem; color:var(--color-warning); font-weight:600; padding:4px 10px; background:var(--color-warning-light); border-radius:9999px;">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55M5 12.55a10.94 10.94 0 0 1 5.17-2.39M10.71 5.05A16 16 0 0 1 22.56 9M1.42 9a15.91 15.91 0 0 1 4.7-2.88M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+      Sin conexión
+    </div>
+    <button id="btnInstall" title="Instalar aplicación" style="display:none; align-items:center; gap:6px; padding:6px 12px; background:var(--color-primary); color:white; border-radius:var(--radius-md); font-size:var(--text-xs); font-weight:600; border:none; cursor:pointer;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v13M7 11l5 5 5-5"/><rect x="3" y="17" width="18" height="4" rx="1"/></svg>
+      Instalar App
+    </button>
+    <button id="btnHistory" title="Evaluaciones guardadas" style="display:flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:var(--radius-md); background:none; border:none; color:var(--color-text-muted); cursor:pointer; transition:background var(--transition), color var(--transition);" onmouseover="this.style.background='var(--color-surface-offset)'; this.style.color='var(--color-text)';" onmouseout="this.style.background='none'; this.style.color='var(--color-text-muted)';">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v4H3z"/><path d="M3 10h18v4H3z"/><path d="M3 17h11v4H3z"/></svg>
+    </button>
+    <span class="score-badge" id="headerScore">Puntaje: 0/20</span>
+    <button class="theme-toggle" data-theme-toggle aria-label="Cambiar tema">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="page-wrapper">
+
+  <!-- DATOS DE LA CLASE -->
+  <section class="form-section">
+    <h2 class="section-title"><span class="section-number">1</span> Datos de la Clase</h2>
+    <div class="meta-grid">
+      <div class="field-group">
+        <span class="field-label">Docente</span>
+        <div class="field-value">C12139 — Mario Rafael Quiroz Martínez</div>
+      </div>
+      <div class="field-group">
+        <span class="field-label">Curso</span>
+        <div class="field-value">Semiótica Visual · 100000C85P</div>
+      </div>
+      <div class="field-group">
+        <span class="field-label">Facultad</span>
+        <div class="field-value">Ciencias de la Comunicación (FACO)</div>
+      </div>
+      <div class="field-group">
+        <span class="field-label">Sección</span>
+        <div class="field-value">37114</div>
+      </div>
+      <div class="field-group">
+        <span class="field-label">Periodo</span>
+        <div class="field-value">2026 — Ciclo 1 Marzo</div>
+      </div>
+      <div class="field-group">
+        <span class="field-label">Fecha de Evaluación</span>
+        <input type="date" class="field-input" id="evalDate" value="">
+      </div>
+      <div class="field-group">
+        <span class="field-label">Turno</span>
+        <select class="field-input" id="evalTurno">
+          <option value="">— Seleccionar turno —</option>
+          <option value="Mañana">Mañana</option>
+          <option value="Tarde">Tarde</option>
+          <option value="Noche">Noche</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <span class="field-label">Horario</span>
+        <input type="text" class="field-input" id="evalHorario" placeholder="Ej: Lunes 8:00 – 10:00 am">
+      </div>
+    </div>
+  </section>
+
+  <!-- INTEGRANTES DEL GRUPO -->
+  <section class="form-section">
+    <h2 class="section-title"><span class="section-number">2</span> Integrantes del Grupo</h2>
+    <p class="students-note">Selecciona hasta 4 estudiantes del grupo expositor. Marca inasistencia si alguno no se presentó.</p>
+
+    <div class="alert alert-warning" id="groupAlert">⚠ Selecciona al menos 1 estudiante del grupo expositor.</div>
+
+    <span class="students-label">Nómina de Estudiantes — Sección 37114</span>
+    <div class="students-grid" id="studentsGrid"></div>
+    <p style="font-size: var(--text-xs); color: var(--color-text-muted); margin-top: var(--space-3);">
+      <strong style="color:var(--color-primary)">✓ Seleccionado</strong> · correo activo · 
+      <strong style="color:var(--color-error)">✗ Inasistente</strong> · marcado sin correo
+    </p>
+  </section>
+
+  <!-- RÚBRICA DE EVALUACIÓN -->
+  <section class="form-section">
+    <h2 class="section-title"><span class="section-number">3</span> Rúbrica de Evaluación</h2>
+    <p class="rubric-instruction">
+      Marque un nivel por cada indicador. <strong>Muy Bien = 4 · Bien = 3 · En Proceso = 2 · Regular = 1 · Deficiente = 0</strong>. 
+      Puntaje máximo total: <strong>20 puntos</strong>.
+    </p>
+    <div id="criteriaContainer"></div>
+  </section>
+
+  <!-- OBSERVACIONES GENERALES + TRANSCRIPCIÓN -->
+  <section class="form-section">
+    <h2 class="section-title"><span class="section-number">4</span> Observaciones Generales y Transcripción</h2>
+    <div class="transcribe-area">
+      <div class="field-group">
+        <span class="obs-label">Observaciones Generales</span>
+        <textarea class="obs-input" id="generalObs" rows="4" placeholder="Escriba aquí sus observaciones generales sobre la exposición..."></textarea>
+      </div>
+      <div>
+        <span class="obs-label">Transcripción de Audio</span>
+        <div style="display:flex; gap:var(--space-3); align-items:center; flex-wrap:wrap; margin-bottom:var(--space-2);">
+          <button class="btn-transcribe" id="btnTranscribe" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+            <span id="btnTranscribeText">Grabar y transcribir</span>
+          </button>
+          <span class="transcribe-status" id="transcribeStatus">Listo para grabar.</span>
+        </div>
+        <textarea class="transcribed-text" id="transcribedText" rows="4" placeholder="La transcripción de audio aparecerá aquí, o puede escribir directamente..."></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUMEN DE PUNTAJE -->
+  <div class="score-summary" id="scoreSummary">
+    <h3 class="score-summary-title">📊 Resumen de Puntaje</h3>
+    <div class="score-breakdown" id="scoreBreakdown"></div>
+    <div class="score-total">
+      <span class="score-total-label">Puntaje Total</span>
+      <span class="score-total-val" id="scoreTotalVal">—/20</span>
+    </div>
+    <div class="score-progress">
+      <div class="score-progress-bar" id="scoreProgressBar" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- ENVÍO -->
+  <section class="form-section">
+    <h2 class="section-title"><span class="section-number">5</span> Guardar / Enviar Evaluación</h2>
+    <div class="submit-section">
+      <div class="recipients-info" id="recipientsInfo">
+        <strong>Destinatarios:</strong> Se enviará al docente (<strong>c12139@utp.edu.pe</strong>) y a los estudiantes seleccionados como presentes en la exposición.
+      </div>
+      <button class="btn-primary" id="btnExportCSV" type="button" style="background:var(--color-success);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Descargar Evaluación (CSV)
+      </button>
+      <button class="btn-primary" id="btnSubmit" type="button" style="background:var(--color-primary);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Enviar por Correo (mailto)
+      </button>
+      <p style="font-size:var(--text-xs); color:var(--color-text-muted); text-align:center; margin-top:var(--space-1);">
+        El CSV se descarga directamente a tu dispositivo. El correo requiere un cliente de email configurado.
+      </p>
+      <button class="btn-primary" id="btnSaveLocal" type="button" style="background:var(--color-gold);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Guardar localmente (sin conexión)
+      </button>
+      <p style="font-size:var(--text-xs); color:var(--color-text-muted); text-align:center;">
+        Se guarda en tu dispositivo · <strong id="savedCount"></strong>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-card">
+    <div class="success-icon" id="successIcon">✓</div>
+    <h2 class="success-title" id="successTitle">¡Evaluación Lista!</h2>
+    <p class="success-text" id="successText">Se ha abierto tu cliente de correo con la evaluación. Revisa el borrador y presiona <strong>Enviar</strong> en tu aplicación de correo.</p>
+    <div id="successActions" style="display:flex; flex-direction:column; gap:var(--space-3); align-items:center;">
+      <div id="clipboardStatus" style="font-size:var(--text-xs); color:var(--color-success); font-weight:600; display:none;">✓ Contenido copiado al portapapeles</div>
+      <div style="display:flex; gap:var(--space-3); flex-wrap:wrap; justify-content:center;">
+        <button class="btn-secondary" id="btnOverlayCSV" type="button" style="background:var(--color-success-light); color:var(--color-success); border-color:var(--color-success);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Descargar CSV
+        </button>
+        <button class="btn-secondary" id="btnCopyBody" type="button" style="background:var(--color-primary-light); color:var(--color-primary); border-color:var(--color-primary);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copiar evaluación
+        </button>
+        <button class="btn-secondary" id="btnRetryMail" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Reintentar correo
+        </button>
+      </div>
+      <div style="display:flex; gap:var(--space-3); flex-wrap:wrap; justify-content:center; margin-top:var(--space-2);">
+        <button class="btn-secondary" id="btnNewEval" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.57"/></svg>
+          Nueva Evaluación
+        </button>
+        <button class="btn-secondary" id="btnCloseOverlay" type="button">
+          Volver al formulario
+        </button>
+      </div>
+    </div>
+    <p style="font-size:var(--text-xs); color:var(--color-text-faint); margin-top:var(--space-4);">
+      <strong>Destinatarios:</strong> <span id="successRecipients"></span>
+    </p>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const STUDENTS = [
+  { code: 'U23212859', name: 'Artica Rodriguez, Alejandro David' },
+  { code: 'U23224440', name: 'Castilla Palacios, Jose Manuel' },
+  { code: 'U24203316', name: 'Castro Cornejo, Victor Alejandro' },
+  { code: 'U24307210', name: 'Ccari Torres, Ruth Samyra' },
+  { code: 'U23327044', name: 'Cueva Salazar, Karol Marycruz' },
+  { code: 'U22316608', name: 'Egoaguirre Curioso, Ethan Saul' },
+  { code: 'U24201667', name: 'Gomez Effio, Ricardo Felipe' },
+  { code: 'U25256665', name: 'Jimenez De La Cruz, Enrique Mauricio' },
+  { code: 'U24316596', name: 'Olarte Gonzales, Stephania Bianca' },
+  { code: 'U24208686', name: 'Oviedo Maquera, Ingrid Valentina' },
+  { code: 'U24241408', name: 'Ramirez Alvarez, Nathaly Lucero' },
+  { code: 'U25265559', name: 'Ramos Polanco, Emily Nancy' },
+  { code: 'U19305656', name: 'Rios Valladares, Freddy Hugo' },
+  { code: 'U25222113', name: 'Rivera Benites, Leonel Gael' }
+];
+
+function getEmail(name) {
+  // Generate UTP-style email from name
+  const parts = name.toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z\s,]/g, '').split(',');
+  const apellido = parts[0] ? parts[0].trim().split(' ')[0] : '';
+  const nombre = parts[1] ? parts[1].trim().split(' ')[0] : '';
+  return `${nombre}.${apellido}@utp.edu.pe`;
+}
+
+const CRITERIA = [
+  {
+    id: 1,
+    title: 'Comprensión y aplicación de las teorías semióticas (Saussure, Peirce, Barthes)',
+    levels: [
+      { value: 4, label: 'Muy Bien', desc: 'Dominio excepcional de las tres teorías, aplica con precisión y establece relaciones claras.' },
+      { value: 3, label: 'Bien', desc: 'Aplica correctamente las teorías en la mayoría de casos con alguna imprecisión menor.' },
+      { value: 2, label: 'En Proceso', desc: 'Aplica algunas teorías adecuadamente pero presenta errores o aplicaciones incompletas.' },
+      { value: 1, label: 'Regular', desc: 'Conocimiento superficial, múltiples errores que dificultan la comprensión.' },
+      { value: 0, label: 'Deficiente', desc: 'No demuestra comprensión de las teorías o no las aplica.' }
+    ]
+  },
+  {
+    id: 2,
+    title: 'Identificación y clasificación de signos icónicos, indicativos y simbólicos',
+    levels: [
+      { value: 4, label: 'Muy Bien', desc: 'Identifica correctamente al menos un signo de cada tipo, con justificación clara y precisa.' },
+      { value: 3, label: 'Bien', desc: 'Identifica y clasifica correctamente la mayoría de signos con alguna justificación mejorable.' },
+      { value: 2, label: 'En Proceso', desc: 'Identifica algunos signos pero la clasificación es confusa o incompleta en varios casos.' },
+      { value: 1, label: 'Regular', desc: 'Identifica muy pocos signos o los clasifica erróneamente sin justificación adecuada.' },
+      { value: 0, label: 'Deficiente', desc: 'No identifica signos o no los clasifica.' }
+    ]
+  },
+  {
+    id: 3,
+    title: 'Claridad y coherencia en la exposición de ideas',
+    levels: [
+      { value: 4, label: 'Muy Bien', desc: 'Presentación excepcionalmente organizada, ideas claras, exposición oral segura e impecable.' },
+      { value: 3, label: 'Bien', desc: 'Clara y coherente en general, pequeños saltos lógicos que no afectan la comprensión global.' },
+      { value: 2, label: 'En Proceso', desc: 'Problemas de organización que dificultan parcialmente la comprensión.' },
+      { value: 1, label: 'Regular', desc: 'Presentación confusa, desorganizada, con múltiples errores que impiden seguir el análisis.' },
+      { value: 0, label: 'Deficiente', desc: 'Presentación ininteligible o no cumple requisitos mínimos de comunicación.' }
+    ]
+  },
+  {
+    id: 4,
+    title: 'Uso eficaz de evidencia visual y textual',
+    levels: [
+      { value: 4, label: 'Muy Bien', desc: 'Imágenes de alta resolución perfectamente integradas, citas APA correctas y sólidas.' },
+      { value: 3, label: 'Bien', desc: 'Imágenes adecuadas y citas apropiadas con algún pequeño error de formato.' },
+      { value: 2, label: 'En Proceso', desc: 'Imágenes no siempre relacionadas al análisis o citas insuficientes con errores de formato.' },
+      { value: 1, label: 'Regular', desc: 'Imágenes escasas, de mala calidad o no pertinentes; sin citas o incorrectas.' },
+      { value: 0, label: 'Deficiente', desc: 'No se incluyen imágenes ni referencias, o son completamente inadecuadas.' }
+    ]
+  },
+  {
+    id: 5,
+    title: 'Originalidad y profundidad en el análisis',
+    levels: [
+      { value: 4, label: 'Muy Bien', desc: 'Análisis va más allá de lo básico con interpretaciones originales y conexiones creativas.' },
+      { value: 3, label: 'Bien', desc: 'Análisis sólido con algunas observaciones interesantes, se mantiene dentro de lo predecible.' },
+      { value: 2, label: 'En Proceso', desc: 'Análisis superficial, describe signos sin explorar su significado profundo; falta originalidad.' },
+      { value: 1, label: 'Regular', desc: 'Análisis muy básico, pocas ideas propias, repite conceptos sin aplicación concreta.' },
+      { value: 0, label: 'Deficiente', desc: 'Sin análisis original; solo imágenes sin comentarios o contenido copiado sin elaboración.' }
+    ]
+  }
+];
+
+// State
+const state = {
+  selectedStudents: new Set(),
+  absentStudents: new Set(),
+  scores: {},
+  observations: {}
+};
+
+// ===== RENDER STUDENTS =====
+function renderStudents() {
+  const grid = document.getElementById('studentsGrid');
+  grid.innerHTML = STUDENTS.map(s => {
+    const email = getEmail(s.name);
+    return `
+    <div class="student-card" id="sc-${s.code}" data-code="${s.code}" data-email="${email}">
+      <div class="student-header">
+        <div>
+          <div class="student-name">${s.name}</div>
+          <div class="student-code">${s.code}</div>
+          <div class="student-email">📧 ${email}</div>
+          <div class="absent-badge">✗ Inasistente</div>
+        </div>
+        <div class="student-actions">
+          <button class="btn-icon btn-select" title="Seleccionar como presente" onclick="toggleSelect('${s.code}')">✓</button>
+          <button class="btn-icon btn-absent" title="Marcar inasistencia" onclick="toggleAbsent('${s.code}')">✗</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleSelect(code) {
+  if (state.absentStudents.has(code)) return;
+  const selected = state.selectedStudents;
+  if (selected.has(code)) {
+    selected.delete(code);
+  } else {
+    if (selected.size >= 4) {
+      alert('Máximo 4 integrantes por grupo expositor.');
+      return;
+    }
+    selected.add(code);
+  }
+  updateStudentCards();
+  updateRecipients();
+}
+
+function toggleAbsent(code) {
+  if (state.selectedStudents.has(code)) state.selectedStudents.delete(code);
+  if (state.absentStudents.has(code)) {
+    state.absentStudents.delete(code);
+  } else {
+    state.absentStudents.add(code);
+  }
+  updateStudentCards();
+  updateRecipients();
+}
+
+function updateStudentCards() {
+  STUDENTS.forEach(s => {
+    const card = document.getElementById(`sc-${s.code}`);
+    card.classList.toggle('selected', state.selectedStudents.has(s.code));
+    card.classList.toggle('absent', state.absentStudents.has(s.code));
+  });
+}
+
+function updateRecipients() {
+  const info = document.getElementById('recipientsInfo');
+  const selectedEmails = Array.from(state.selectedStudents).map(code => {
+    const s = STUDENTS.find(x => x.code === code);
+    return s ? getEmail(s.name) : '';
+  }).filter(Boolean);
+  const all = ['c12139@utp.edu.pe', ...selectedEmails];
+  info.innerHTML = `<strong>Destinatarios (${all.length}):</strong> ${all.join(' · ')}`;
+}
+
+// ===== RENDER CRITERIA =====
+function renderCriteria() {
+  const container = document.getElementById('criteriaContainer');
+  container.innerHTML = CRITERIA.map(c => `
+    <div class="criterion-card" id="crit-${c.id}">
+      <div class="criterion-header" onclick="toggleCriterion(${c.id})">
+        <span class="criterion-num">${c.id}</span>
+        <span class="criterion-title">${c.title}</span>
+        <span class="criterion-score-display" id="csd-${c.id}">Sin marcar</span>
+      </div>
+      <div class="criterion-body" id="cb-${c.id}">
+        <div class="scale-buttons">
+          ${c.levels.map(l => `
+            <button type="button" class="scale-btn" data-crit="${c.id}" data-value="${l.value}" 
+              onclick="selectScore(${c.id}, ${l.value})" 
+              style="border-color: ${scoreColor(l.value)}">
+              <span class="scale-label" style="color:${scoreColor(l.value)}">${l.label}</span>
+              <span class="scale-points">${l.value} pt${l.value !== 1 ? 's' : ''}</span>
+              <span class="scale-desc">${l.desc}</span>
+            </button>`).join('')}
+        </div>
+        <div>
+          <div class="obs-label">Observación para este indicador</div>
+          <div style="display:flex; gap:var(--space-2); align-items:center; flex-wrap:wrap; margin-bottom:var(--space-2);">
+            <button type="button" class="btn-transcribe" id="btnTranscribe-${c.id}" onclick="toggleCritRec(${c.id})">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+              <span id="btnTxt-${c.id}">Grabar y transcribir</span>
+            </button>
+            <span class="transcribe-status" id="critStatus-${c.id}">Listo para grabar.</span>
+          </div>
+          <textarea class="obs-input" id="obs-${c.id}" 
+            placeholder="Observación específica para el indicador ${c.id}..."
+            onchange="state.observations[${c.id}] = this.value"></textarea>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function scoreColor(v) {
+  return ['#a12c7b','#964219','#c47f00','#01696f','#437a22'][v];
+}
+
+function toggleCriterion(id) {
+  const body = document.getElementById(`cb-${id}`);
+  body.style.display = body.style.display === 'none' ? '' : 'none';
+}
+
+function selectScore(critId, value) {
+  state.scores[critId] = value;
+  // Update buttons
+  document.querySelectorAll(`[data-crit="${critId}"]`).forEach(btn => {
+    btn.classList.toggle('active', parseInt(btn.dataset.value) === value);
+  });
+  // Update header display
+  const csd = document.getElementById(`csd-${critId}`);
+  const labels = ['Deficiente','Regular','En Proceso','Bien','Muy Bien'];
+  csd.textContent = `${labels[value]} (${value}/4)`;
+  csd.classList.add('scored');
+  // Update totals
+  updateScore();
+}
+
+// ===== SCORE =====
+function updateScore() {
+  const total = Object.values(state.scores).reduce((a, b) => a + b, 0);
+  const maxPossible = CRITERIA.length * 4;
+  // Header badge
+  document.getElementById('headerScore').textContent = `Puntaje: ${total}/20`;
+  // Total val
+  document.getElementById('scoreTotalVal').textContent = `${total}/20`;
+  // Progress bar
+  document.getElementById('scoreProgressBar').style.width = `${(total / maxPossible) * 100}%`;
+  // Breakdown
+  const bd = document.getElementById('scoreBreakdown');
+  bd.innerHTML = CRITERIA.map(c => {
+    const s = state.scores[c.id];
+    return `<div class="score-item">
+      <div class="score-item-label">Ind. ${c.id}</div>
+      <div class="score-item-val" style="color:${s !== undefined ? scoreColor(s) : 'var(--color-text-faint)'}">
+        ${s !== undefined ? s : '—'}/4
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ===== TRANSCRIPTION =====
+let recognition = null;
+let isRecording = false;
+
+function setupTranscription() {
+  const btn = document.getElementById('btnTranscribe');
+  const statusEl = document.getElementById('transcribeStatus');
+  const textarea = document.getElementById('transcribedText');
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    statusEl.textContent = '⚠ Tu navegador no soporta transcripción de voz. Puedes escribir directamente.';
+    btn.disabled = true;
+    return;
+  }
+  recognition = new SpeechRec();
+  recognition.lang = 'es-PE';
+  recognition.continuous = true;
+  recognition.interimResults = true;
+  let finalTranscript = '';
+  recognition.onresult = (e) => {
+    let interim = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      if (e.results[i].isFinal) finalTranscript += e.results[i][0].transcript + ' ';
+      else interim += e.results[i][0].transcript;
+    }
+    textarea.value = finalTranscript + interim;
+  };
+  recognition.onerror = (e) => {
+    statusEl.textContent = `Error: ${e.error}. Intente nuevamente.`;
+    stopRecording();
+  };
+  recognition.onend = () => { if (isRecording) recognition.start(); };
+  btn.addEventListener('click', () => {
+    if (!isRecording) {
+      finalTranscript = textarea.value;
+      recognition.start();
+      isRecording = true;
+      btn.classList.add('recording');
+      document.getElementById('btnTranscribeText').textContent = 'Detener transcripción';
+      statusEl.textContent = '🔴 Grabando… hable claramente.';
+    } else {
+      stopRecording();
+    }
+  });
+  function stopRecording() {
+    recognition.stop();
+    isRecording = false;
+    btn.classList.remove('recording');
+    document.getElementById('btnTranscribeText').textContent = 'Grabar y transcribir';
+    statusEl.textContent = '✓ Grabación detenida. Puede editar el texto.';
+  }
+}
+
+
+// ===== PER-CRITERION TRANSCRIPTION =====
+const critRecognitions = {};
+const critRecordingState = {};
+
+function toggleCritRec(critId) {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const btn = document.getElementById('btnTranscribe-' + critId);
+  const txtEl = document.getElementById('btnTxt-' + critId);
+  const statusEl = document.getElementById('critStatus-' + critId);
+  const textarea = document.getElementById('obs-' + critId);
+
+  if (!SpeechRec) {
+    statusEl.textContent = '⚠ Navegador sin soporte de voz.';
+    return;
+  }
+
+  if (!critRecognitions[critId]) {
+    const rec = new SpeechRec();
+    rec.lang = 'es-PE';
+    rec.continuous = true;
+    rec.interimResults = true;
+    let finalT = '';
+    rec.onresult = (e) => {
+      let interim = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        if (e.results[i].isFinal) finalT += e.results[i][0].transcript + ' ';
+        else interim += e.results[i][0].transcript;
+      }
+      textarea.value = finalT + interim;
+      state.observations[critId] = textarea.value;
+    };
+    rec.onerror = (e) => {
+      statusEl.textContent = 'Error: ' + e.error;
+      stopCritRec(critId);
+    };
+    rec.onend = () => { if (critRecordingState[critId]) rec.start(); };
+    rec._finalT = () => finalT;
+    rec._setFinal = (v) => { finalT = v; };
+    critRecognitions[critId] = rec;
+  }
+
+  if (!critRecordingState[critId]) {
+    critRecognitions[critId]._setFinal(textarea.value);
+    critRecognitions[critId].start();
+    critRecordingState[critId] = true;
+    btn.classList.add('recording');
+    txtEl.textContent = 'Detener transcripción';
+    statusEl.textContent = '🔴 Grabando…';
+  } else {
+    stopCritRec(critId);
+  }
+}
+
+function stopCritRec(critId) {
+  if (critRecognitions[critId]) critRecognitions[critId].stop();
+  critRecordingState[critId] = false;
+  const btn = document.getElementById('btnTranscribe-' + critId);
+  const txtEl = document.getElementById('btnTxt-' + critId);
+  const statusEl = document.getElementById('critStatus-' + critId);
+  if (btn) btn.classList.remove('recording');
+  if (txtEl) txtEl.textContent = 'Grabar y transcribir';
+  if (statusEl) statusEl.textContent = '✓ Listo para grabar.';
+}
+
+// ===== SUBMIT =====
+function setupSubmit() {
+  let lastBody = '';
+  let lastMailtoUrl = '';
+  let lastAllTo = '';
+
+  document.getElementById('btnSubmit').addEventListener('click', () => {
+    // Validate
+    const alertEl = document.getElementById('groupAlert');
+    if (state.selectedStudents.size === 0) {
+      alertEl.classList.add('show');
+      document.getElementById('studentsGrid').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    alertEl.classList.remove('show');
+
+    // Build body
+    const date = document.getElementById('evalDate').value;
+    const turno = document.getElementById('evalTurno').value;
+    const horario = document.getElementById('evalHorario').value;
+    const total = Object.values(state.scores).reduce((a, b) => a + b, 0);
+    const labels = ['Deficiente','Regular','En Proceso','Bien','Muy Bien'];
+
+    const selectedNames = Array.from(state.selectedStudents).map(code => {
+      return STUDENTS.find(s => s.code === code)?.name || code;
+    });
+    const absentNames = Array.from(state.absentStudents).map(code => {
+      return STUDENTS.find(s => s.code === code)?.name || code;
+    });
+    const studentEmails = Array.from(state.selectedStudents).map(code => {
+      const s = STUDENTS.find(x => x.code === code);
+      return s ? getEmail(s.name) : '';
+    }).filter(Boolean);
+
+    lastAllTo = ['c12139@utp.edu.pe', ...studentEmails].join(',');
+
+    let body = `EVALUACIÓN DE EXPOSICIÓN GRUPAL — SEMIÓTICA VISUAL\n`;
+    body += `${'='.repeat(52)}\n\n`;
+    body += `Docente: C12139 - Mario Rafael Quiroz Martínez\n`;
+    body += `Curso: Semiótica Visual (100000C85P) | Sección: 37114\n`;
+    body += `Periodo: 2026 - Ciclo 1 Marzo\n`;
+    body += `Fecha: ${date || 'No especificada'} | Turno: ${turno || 'No especificado'} | Horario: ${horario || 'No especificado'}\n\n`;
+    body += `INTEGRANTES PRESENTES:\n`;
+    selectedNames.forEach(n => { body += `  • ${n}\n`; });
+    if (absentNames.length > 0) {
+      body += `\nINASISTENTES:\n`;
+      absentNames.forEach(n => { body += `  ✗ ${n}\n`; });
+    }
+    body += `\n${'─'.repeat(52)}\n`;
+    body += `ESCALA DE VALORACIÓN: Avance de Portafolio 1\n`;
+    body += `${'─'.repeat(52)}\n\n`;
+
+    CRITERIA.forEach(c => {
+      const sc = state.scores[c.id];
+      const obs = document.getElementById(`obs-${c.id}`)?.value || '';
+      body += `Indicador ${c.id}: ${c.title}\n`;
+      body += `Calificación: ${sc !== undefined ? labels[sc] + ' (' + sc + '/4 pts)' : 'Sin calificar'}\n`;
+      if (obs) body += `Observación: ${obs}\n`;
+      body += '\n';
+    });
+
+    body += `${'─'.repeat(52)}\n`;
+    body += `PUNTAJE TOTAL: ${total}/20 puntos\n`;
+    body += `${'─'.repeat(52)}\n\n`;
+    const genObs = document.getElementById('generalObs').value;
+    const transObs = document.getElementById('transcribedText').value;
+    if (genObs) body += `OBSERVACIONES GENERALES:\n${genObs}\n\n`;
+    if (transObs) body += `NOTAS POR TRANSCRIPCIÓN:\n${transObs}\n\n`;
+    body += `---\nEvaluación generada con Formulario Interactivo UTP — Semiótica Visual 37114`;
+
+    lastBody = body;
+
+    const subjectText = `[Evaluación] Exposición Grupal Semiótica Visual — ${date || 'Sección 37114'}`;
+    const subject = encodeURIComponent(subjectText);
+    const encodedBody = encodeURIComponent(body);
+    lastMailtoUrl = `mailto:${lastAllTo}?subject=${subject}&body=${encodedBody}`;
+
+    // Copy to clipboard automatically as backup
+    const clipboardContent = `Para: ${lastAllTo}\nAsunto: ${subjectText}\n\n${body}`;
+    navigator.clipboard.writeText(clipboardContent).then(() => {
+      document.getElementById('clipboardStatus').style.display = 'block';
+    }).catch(() => {
+      document.getElementById('clipboardStatus').style.display = 'none';
+    });
+
+    // Try to open mailto
+    const mailtoOk = tryMailto(lastMailtoUrl);
+
+    // Update overlay info
+    document.getElementById('successTitle').textContent = '¡Evaluación Lista!';
+    document.getElementById('successIcon').textContent = '✓';
+    document.getElementById('successRecipients').textContent = lastAllTo.replace(/,/g, ' · ');
+    document.getElementById('successText').innerHTML = 
+      `Puntaje total: <strong>${total}/20 pts</strong>. ` +
+      (mailtoOk 
+        ? 'Se ha abierto tu cliente de correo. Revisa el borrador y presiona <strong>Enviar</strong> en tu aplicación de correo.'
+        : 'No se pudo abrir el cliente de correo. Usa el botón <strong>\"Copiar evaluación\"</strong> y pégala manualmente en un correo nuevo.');
+
+    document.getElementById('successOverlay').classList.add('visible');
+  });
+
+  // Retry mailto
+  document.getElementById('btnRetryMail').addEventListener('click', () => {
+    if (lastMailtoUrl) tryMailto(lastMailtoUrl);
+  });
+
+  // Copy body
+  document.getElementById('btnCopyBody').addEventListener('click', () => {
+    const subjectLine = lastMailtoUrl ? decodeURIComponent(lastMailtoUrl.split('subject=')[1]?.split('&')[0] || '') : '';
+    const clipText = `Para: ${lastAllTo}\nAsunto: ${subjectLine}\n\n${lastBody}`;
+    navigator.clipboard.writeText(clipText).then(() => {
+      const btn = document.getElementById('btnCopyBody');
+      const original = btn.innerHTML;
+      btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> ¡Copiado!';
+      btn.style.background = 'var(--color-success-light)';
+      btn.style.color = 'var(--color-success)';
+      btn.style.borderColor = 'var(--color-success)';
+      setTimeout(() => {
+        btn.innerHTML = original;
+        btn.style.background = '';
+        btn.style.color = '';
+        btn.style.borderColor = '';
+      }, 2500);
+    }).catch(() => {
+      window.prompt('Copia este texto manualmente (Ctrl+C):', lastBody);
+    });
+  });
+
+  // Close overlay (back to form)
+  document.getElementById('btnCloseOverlay').addEventListener('click', () => {
+    document.getElementById('successOverlay').classList.remove('visible');
+  });
+
+  // New eval
+  document.getElementById('btnNewEval').addEventListener('click', () => {
+    location.reload();
+  });
+}
+
+function tryMailto(url) {
+  try {
+    const a = document.createElement('a');
+    a.href = url;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => a.remove(), 100);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+// ===== CSV EXPORT =====
+function setupCSVExport() {
+  document.getElementById('btnExportCSV').addEventListener('click', exportCSV);
+  document.getElementById('btnOverlayCSV').addEventListener('click', exportCSV);
+}
+
+function exportCSV() {
+  // Validate
+  const alertEl = document.getElementById('groupAlert');
+  if (state.selectedStudents.size === 0) {
+    alertEl.classList.add('show');
+    document.getElementById('studentsGrid').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  alertEl.classList.remove('show');
+
+  const date = document.getElementById('evalDate').value || 'Sin fecha';
+  const turno = document.getElementById('evalTurno').value || 'No especificado';
+  const horario = document.getElementById('evalHorario').value || 'No especificado';
+  const labels = ['Deficiente','Regular','En Proceso','Bien','Muy Bien'];
+  const total = Object.values(state.scores).reduce((a, b) => a + b, 0);
+  const genObs = document.getElementById('generalObs').value || '';
+  const transObs = document.getElementById('transcribedText').value || '';
+
+  // Helper: escape CSV field
+  function esc(val) {
+    const s = String(val ?? '').replace(/"/g, '""');
+    return s.includes(',') || s.includes('"') || s.includes('\n') ? `"${s}"` : s;
+  }
+
+  const rows = [];
+
+  // BOM for UTF-8 in Excel
+  const BOM = '\uFEFF';
+
+  // ── Header info rows ──
+  rows.push(['EVALUACIÓN DE EXPOSICIÓN GRUPAL — SEMIÓTICA VISUAL'].map(esc).join(','));
+  rows.push([''].join(','));
+  rows.push(['Docente', 'C12139 - Mario Rafael Quiroz Martínez'].map(esc).join(','));
+  rows.push(['Curso', 'Semiótica Visual (100000C85P)'].map(esc).join(','));
+  rows.push(['Sección', '37114'].map(esc).join(','));
+  rows.push(['Periodo', '2026 - Ciclo 1 Marzo'].map(esc).join(','));
+  rows.push(['Fecha', date].map(esc).join(','));
+  rows.push(['Turno', turno].map(esc).join(','));
+  rows.push(['Horario', horario].map(esc).join(','));
+  rows.push([''].join(','));
+
+  // ── Students section ──
+  rows.push(['INTEGRANTES'].map(esc).join(','));
+  rows.push(['Código', 'Nombre', 'Correo', 'Estado'].map(esc).join(','));
+  
+  const allStudentCodes = new Set([...state.selectedStudents, ...state.absentStudents]);
+  allStudentCodes.forEach(code => {
+    const s = STUDENTS.find(x => x.code === code);
+    if (!s) return;
+    const status = state.absentStudents.has(code) ? 'Inasistente' : 'Presente';
+    const email = state.selectedStudents.has(code) ? getEmail(s.name) : '';
+    rows.push([code, s.name, email, status].map(esc).join(','));
+  });
+  rows.push([''].join(','));
+
+  // ── Rubric section ──
+  rows.push(['RÚBRICA DE EVALUACIÓN'].map(esc).join(','));
+  rows.push(['Indicador', 'Criterio', 'Nivel', 'Puntaje', 'Observación'].map(esc).join(','));
+
+  CRITERIA.forEach(c => {
+    const sc = state.scores[c.id];
+    const obs = document.getElementById(`obs-${c.id}`)?.value || '';
+    const nivel = sc !== undefined ? labels[sc] : 'Sin calificar';
+    const pts = sc !== undefined ? `${sc}/4` : '—';
+    rows.push([`Ind. ${c.id}`, c.title, nivel, pts, obs].map(esc).join(','));
+  });
+  rows.push([''].join(','));
+
+  // ── Totals ──
+  rows.push(['PUNTAJE TOTAL', `${total}/20`].map(esc).join(','));
+  rows.push([''].join(','));
+
+  // ── Observations ──
+  if (genObs) {
+    rows.push(['OBSERVACIONES GENERALES'].map(esc).join(','));
+    rows.push([genObs].map(esc).join(','));
+    rows.push([''].join(','));
+  }
+  if (transObs) {
+    rows.push(['NOTAS POR TRANSCRIPCIÓN'].map(esc).join(','));
+    rows.push([transObs].map(esc).join(','));
+    rows.push([''].join(','));
+  }
+
+  // ── Destinatarios ──
+  const studentEmails = Array.from(state.selectedStudents).map(code => {
+    const s = STUDENTS.find(x => x.code === code);
+    return s ? getEmail(s.name) : '';
+  }).filter(Boolean);
+  rows.push(['DESTINATARIOS', ['c12139@utp.edu.pe', ...studentEmails].join('; ')].map(esc).join(','));
+
+  // Build and download
+  const csvContent = BOM + rows.join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+
+  const dateSlug = date.replace(/\//g, '-') || 'sin-fecha';
+  const firstStudent = Array.from(state.selectedStudents)[0] || '';
+  const studentSlug = STUDENTS.find(s => s.code === firstStudent)?.name.split(',')[0].trim().replace(/\s+/g, '_') || 'grupo';
+  const filename = `Evaluacion_SemioticaVisual_${dateSlug}_${studentSlug}.csv`;
+
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    a.remove();
+    URL.revokeObjectURL(url);
+  }, 200);
+
+  // Show confirmation
+  const successText = document.getElementById('successText');
+  successText.innerHTML = `Archivo <strong>${filename}</strong> descargado.<br>Puntaje total: <strong>${total}/20 pts</strong>.`;
+  document.getElementById('successTitle').textContent = '¡CSV Descargado!';
+  document.getElementById('successIcon').textContent = '📄';
+  document.getElementById('successRecipients').textContent = ['c12139@utp.edu.pe', ...studentEmails].join(' · ');
+  document.getElementById('clipboardStatus').style.display = 'none';
+  document.getElementById('successOverlay').classList.add('visible');
+}
+
+// ===== THEME TOGGLE =====
+(function(){
+  const t = document.querySelector('[data-theme-toggle]');
+  const r = document.documentElement;
+  let d = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+  r.setAttribute('data-theme', d);
+  if (t) t.addEventListener('click', () => {
+    d = d === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', d);
+  });
+})();
+
+// ===== INIT =====
+function init() {
+  // Set today's date
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('evalDate').value = today;
+  renderStudents();
+  renderCriteria();
+  updateScore();
+  setupTranscription();
+  setupSubmit();
+  setupCSVExport();
+}
+
+init();
+</script>
+
+<!-- HISTORIAL PANEL -->
+<div id="historyPanel" style="position:fixed; top:0; right:-420px; width:min(400px,100vw); height:100dvh; background:var(--color-surface); box-shadow:var(--shadow-lg); z-index:200; transition:right 0.35s cubic-bezier(0.16,1,0.3,1); overflow-y:auto; display:flex; flex-direction:column;">
+  <div style="display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid var(--color-divider); position:sticky; top:0; background:var(--color-surface); z-index:1;">
+    <h3 style="font-family:var(--font-display); font-size:var(--text-lg);">📋 Evaluaciones Guardadas</h3>
+    <button id="btnCloseHistory" style="width:36px; height:36px; border-radius:var(--radius-md); color:var(--color-text-muted); background:none; border:none; font-size:18px; cursor:pointer;">✕</button>
+  </div>
+  <div id="historyList" style="padding:16px; flex:1;"></div>
+</div>
+<div id="historyBackdrop" style="position:fixed; inset:0; background:oklch(0 0 0/0.45); z-index:199; display:none; opacity:0; transition:opacity 0.3s;"></div>
+<div id="toastContainer" style="position:fixed; bottom:24px; left:50%; transform:translateX(-50%); z-index:300; display:flex; flex-direction:column; gap:8px; align-items:center; pointer-events:none;"></div>
+
+
+<script>
+// ===== PWA: SERVICE WORKER =====
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').then(reg => {
+      reg.addEventListener('updatefound', () => {
+        const w = reg.installing;
+        w.addEventListener('statechange', () => {
+          if (w.state === 'installed' && navigator.serviceWorker.controller) {
+            showToast('🔄 Nueva versión disponible — recarga para actualizar', 'info', 8000);
+          }
+        });
+      });
+    }).catch(() => {});
+    navigator.serviceWorker.addEventListener('message', e => {
+      if (e.data?.type === 'SYNC_COMPLETE') showToast('✓ Evaluaciones sincronizadas', 'success');
+    });
+  });
+}
+
+// ===== OFFLINE INDICATOR =====
+const offlineBadge = document.getElementById('offlineBadge');
+function updateOnlineStatus() {
+  const offline = !navigator.onLine;
+  offlineBadge.style.display = offline ? 'flex' : 'none';
+  if (offline) showToast('📶 Sin conexión — el formulario sigue disponible', 'warning', 5000);
+  else showToast('✓ Conexión restablecida', 'success', 3000);
+}
+window.addEventListener('online', updateOnlineStatus);
+window.addEventListener('offline', updateOnlineStatus);
+if (!navigator.onLine) offlineBadge.style.display = 'flex';
+
+// ===== INSTALL PROMPT =====
+let deferredInstallPrompt = null;
+const btnInstall = document.getElementById('btnInstall');
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  btnInstall.style.display = 'flex';
+});
+btnInstall.addEventListener('click', async () => {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  const { outcome } = await deferredInstallPrompt.userChoice;
+  if (outcome === 'accepted') showToast('🎉 Aplicación instalada correctamente', 'success');
+  btnInstall.style.display = 'none';
+  deferredInstallPrompt = null;
+});
+window.addEventListener('appinstalled', () => {
+  btnInstall.style.display = 'none';
+  showToast('✓ App instalada en tu dispositivo', 'success');
+});
+
+// ===== IndexedDB =====
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open('EvalUTP', 1);
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains('evaluaciones')) {
+        const s = db.createObjectStore('evaluaciones', { keyPath: 'id', autoIncrement: true });
+        s.createIndex('fecha', 'fecha');
+      }
+    };
+    req.onsuccess = e => resolve(e.target.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function saveEvaluation(data) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('evaluaciones', 'readwrite');
+    tx.objectStore('evaluaciones').add(data);
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error);
+  });
+}
+async function getAllEvaluations() {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('evaluaciones', 'readonly');
+    const req = tx.objectStore('evaluaciones').getAll();
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function deleteEvaluation(id) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('evaluaciones', 'readwrite');
+    tx.objectStore('evaluaciones').delete(id);
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error);
+  });
+}
+async function updateSavedCount() {
+  try {
+    const evals = await getAllEvaluations();
+    const el = document.getElementById('savedCount');
+    if (el) el.textContent = evals.length > 0 ? evals.length + ' evaluación(es) guardada(s)' : '';
+  } catch(e) {}
+}
+
+// ===== GUARDAR LOCALMENTE =====
+document.getElementById('btnSaveLocal').addEventListener('click', async () => {
+  const alertEl = document.getElementById('groupAlert');
+  if (state.selectedStudents.size === 0) {
+    alertEl.classList.add('show');
+    document.getElementById('studentsGrid').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  alertEl.classList.remove('show');
+  const date = document.getElementById('evalDate').value;
+  const turno = document.getElementById('evalTurno').value;
+  const horario = document.getElementById('evalHorario').value;
+  const total = Object.values(state.scores).reduce((a, b) => a + b, 0);
+  const labels = ['Deficiente','Regular','En Proceso','Bien','Muy Bien'];
+  const evalData = {
+    fecha: date || new Date().toISOString().slice(0,10),
+    turno, horario,
+    estudiantes: Array.from(state.selectedStudents).map(code => STUDENTS.find(s=>s.code===code)?.name||code),
+    ausentes: Array.from(state.absentStudents).map(code => STUDENTS.find(s=>s.code===code)?.name||code),
+    criterios: CRITERIA.map(c => ({
+      id: c.id, title: c.title,
+      score: state.scores[c.id],
+      label: state.scores[c.id] !== undefined ? labels[state.scores[c.id]] : 'Sin calificar',
+      obs: document.getElementById('obs-'+c.id)?.value || ''
+    })),
+    total,
+    observaciones: document.getElementById('generalObs').value,
+    transcripcion: document.getElementById('transcribedText').value,
+    guardadoEn: new Date().toISOString()
+  };
+  try {
+    await saveEvaluation(evalData);
+    await updateSavedCount();
+    showToast('✓ Evaluación guardada localmente', 'success');
+  } catch(e) {
+    showToast('⚠ Error al guardar: ' + e.message, 'error');
+  }
+});
+
+// ===== HISTORIAL =====
+const historyPanel = document.getElementById('historyPanel');
+const historyBackdrop = document.getElementById('historyBackdrop');
+
+async function openHistory() {
+  const evals = await getAllEvaluations();
+  const list = document.getElementById('historyList');
+  if (evals.length === 0) {
+    list.innerHTML = '<div style="text-align:center; padding:48px 16px; color:var(--color-text-muted);"><div style="font-size:3rem; margin-bottom:12px;">📭</div><p style="font-weight:600; margin-bottom:8px;">Sin evaluaciones guardadas</p><p style="font-size:var(--text-xs);">Usa "Guardar localmente" para conservar evaluaciones sin conexión.</p></div>';
+  } else {
+    const labels = ['Deficiente','Regular','En Proceso','Bien','Muy Bien'];
+    list.innerHTML = [...evals].reverse().map(ev => `
+      <div style="border:1px solid var(--color-divider); border-radius:var(--radius-lg); padding:14px 16px; margin-bottom:12px; background:var(--color-surface-2);">
+        <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px; margin-bottom:8px;">
+          <div>
+            <div style="font-weight:700; font-size:var(--text-sm); margin-bottom:4px;">📅 ${ev.fecha} · ${ev.turno||'—'} · ${ev.horario||'—'}</div>
+            <div style="font-size:var(--text-xs); color:var(--color-text-muted);">${ev.estudiantes.join(' · ')}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+            <span style="background:var(--color-primary-light); color:var(--color-primary); padding:3px 10px; border-radius:9999px; font-size:var(--text-xs); font-weight:700;">${ev.total}/20</span>
+            <button onclick="deleteEvalFromHistory(${ev.id})" style="color:var(--color-error); font-size:16px; background:none; border:none; cursor:pointer; line-height:1;">✕</button>
+          </div>
+        </div>
+        <details style="margin-bottom:10px;">
+          <summary style="font-size:var(--text-xs); color:var(--color-text-muted); cursor:pointer; user-select:none;">Ver criterios</summary>
+          <div style="margin-top:8px; border-top:1px solid var(--color-divider); padding-top:8px;">
+            ${ev.criterios.map(c => `<div style="font-size:var(--text-xs); padding:4px 0; border-bottom:1px solid var(--color-divider);"><strong>Ind.${c.id}:</strong> ${c.label} (${c.score!==undefined?c.score:'—'}/4)${c.obs ? ' — <em>'+c.obs+'</em>' : ''}</div>`).join('')}
+            ${ev.observaciones ? `<div style="margin-top:6px; font-size:var(--text-xs);"><strong>Obs. generales:</strong> ${ev.observaciones}</div>` : ''}
+          </div>
+        </details>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button onclick="reenviarEval(${ev.id})" style="font-size:var(--text-xs); padding:6px 12px; background:var(--color-primary-light); color:var(--color-primary); border:1px solid var(--color-primary); border-radius:var(--radius-md); cursor:pointer; font-weight:600;">
+            📤 Reenviar por correo
+          </button>
+        </div>
+      </div>`).join('');
+  }
+  historyPanel.style.right = '0';
+  historyBackdrop.style.display = 'block';
+  requestAnimationFrame(() => requestAnimationFrame(() => historyBackdrop.style.opacity = '1'));
+}
+
+function closeHistory() {
+  historyPanel.style.right = '-420px';
+  historyBackdrop.style.opacity = '0';
+  setTimeout(() => historyBackdrop.style.display = 'none', 350);
+}
+
+document.getElementById('btnHistory').addEventListener('click', openHistory);
+document.getElementById('btnCloseHistory').addEventListener('click', closeHistory);
+historyBackdrop.addEventListener('click', closeHistory);
+
+async function deleteEvalFromHistory(id) {
+  await deleteEvaluation(id);
+  await updateSavedCount();
+  openHistory();
+  showToast('Evaluación eliminada', 'info');
+}
+
+async function reenviarEval(id) {
+  const all = await getAllEvaluations();
+  const ev = all.find(e => e.id === id);
+  if (!ev) return;
+  let body = `EVALUACIÓN DE EXPOSICIÓN GRUPAL — SEMIÓTICA VISUAL
+${'='.repeat(52)}
+Fecha: ${ev.fecha} | Turno: ${ev.turno||'—'} | Horario: ${ev.horario||'—'}
+INTEGRANTES: ${ev.estudiantes.join(', ')}
+
+`;
+  ev.criterios.forEach(c => {
+    body += `Ind.${c.id}: ${c.title}
+Calificación: ${c.label} (${c.score!==undefined?c.score:'—'}/4)
+`;
+    if (c.obs) body += `Obs: ${c.obs}
+`;
+    body += '
+';
+  });
+  body += `TOTAL: ${ev.total}/20 pts`;
+  if (ev.observaciones) body += `
+
+Observaciones generales:
+${ev.observaciones}`;
+  const mailto = `mailto:c12139@utp.edu.pe?subject=${encodeURIComponent('[Evaluación guardada] Semiótica Visual '+ev.fecha)}&body=${encodeURIComponent(body)}`;
+  window.location.href = mailto;
+  closeHistory();
+}
+
+// ===== TOAST =====
+function showToast(msg, type = 'info', duration = 3500) {
+  const colors = { success: '#437a22', error: '#a12c7b', warning: '#964219', info: '#01696f' };
+  const toast = document.createElement('div');
+  toast.style.cssText = `background:${colors[type]||colors.info};color:#fff;padding:10px 20px;border-radius:9999px;font-size:0.82rem;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,0.2);pointer-events:all;opacity:0;transform:translateY(12px);transition:all 0.25s cubic-bezier(0.16,1,0.3,1);white-space:nowrap;max-width:90vw;`;
+  toast.textContent = msg;
+  document.getElementById('toastContainer').appendChild(toast);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    toast.style.opacity = '1';
+    toast.style.transform = 'translateY(0)';
+  }));
+  setTimeout(() => {
+    toast.style.opacity = '0'; toast.style.transform = 'translateY(12px)';
+    setTimeout(() => toast.remove(), 280);
+  }, duration);
+}
+
+updateSavedCount();
+</script>
+
+</body>
+</html>
